@@ -4,7 +4,7 @@ import numpy as np
 
 
 
-def get_audio_from_mic():
+def get_audio_from_mic(self):
     duration = 5.5  # seconds
     # frequency = 300  # Hz
     # Generate an audio signal
@@ -14,8 +14,14 @@ def get_audio_from_mic():
     myrecording = sd.rec(int(duration*44100), samplerate=4410, channels=1)
     sd.wait()
 
-    sd.play(myrecording, samplerate=44100*5.5)
+    
+def play_audio(self):
+
+    value = get_audio_from_mic()
+
+    play = sd.play(value, samplerate=44100*5.5)
     sd.wait()  # Wait for the audio to finish playing
 
-    
-get_audio_from_mic()
+    sd.get_stream(play)
+
+play_audio
